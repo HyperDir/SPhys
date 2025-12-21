@@ -13,9 +13,13 @@ namespace SPhys {
 
         HiveIterator<T> mIterator {};
     public:
-        [[nodiscard]] explicit constexpr Accessor(HiveIterator<T> iterator) : mIterator(iterator) {}
+        [[nodiscard]] constexpr Accessor() noexcept = default;
+        [[nodiscard]] explicit constexpr Accessor(HiveIterator<T> iterator) noexcept : mIterator(iterator) {}
 
         [[nodiscard]] constexpr T& value() const noexcept { return *mIterator; }
         [[nodiscard]] constexpr T* get() const noexcept { return &value(); }
+
+        [[nodiscard]] constexpr T* operator->() const noexcept { return get(); }
+        [[nodiscard]] constexpr T& operator*() const noexcept { return *get(); }
     };
 }
