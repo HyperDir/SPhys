@@ -12,6 +12,7 @@
 #include "Intersections3D.hpp"
 
 #include "../Containers/Hive.hpp"
+#include "../Utils/Accessor.hpp"
 
 namespace SPhys {
     template <PhysicsEnvironment3D Environment = PhysicsEnvironment3D{}>
