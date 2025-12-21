@@ -25,13 +25,13 @@ namespace SPhys {
         std::unordered_map<Vector3i, std::vector<Area3D*>> mAreaSpatialHash {};
         std::unordered_map<Vector3i, std::vector<PhysicsBody3D*>> mBodySpatialHash {};
     public:
-        constexpr HiveIterator<StaticBody3D> emplaceStaticBody();
-        constexpr HiveIterator<KinematicBody3D> emplaceKinematicBody();
-        constexpr HiveIterator<Area3D> emplaceArea();
+        constexpr Accessor<StaticBody3D> emplaceStaticBody();
+        constexpr Accessor<KinematicBody3D> emplaceKinematicBody();
+        constexpr Accessor<Area3D> emplaceArea();
 
-        constexpr void eraseStaticBody(HiveIterator<StaticBody3D> iterator) noexcept;
-        constexpr void eraseKinematicBody(HiveIterator<KinematicBody3D> iterator) noexcept;
-        constexpr void eraseArea(HiveIterator<Area3D> iterator) noexcept;
+        constexpr void eraseStaticBody(Accessor<StaticBody3D> iterator) noexcept;
+        constexpr void eraseKinematicBody(Accessor<KinematicBody3D> iterator) noexcept;
+        constexpr void eraseArea(Accessor<Area3D> iterator) noexcept;
 
         constexpr void updateAreas() noexcept;
         constexpr void step(Seconds<float> delta) noexcept;
@@ -43,33 +43,33 @@ namespace SPhys {
 /* Implementation */
 namespace SPhys {
     template <PhysicsEnvironment3D Environment>
-    constexpr HiveIterator<StaticBody3D> PhysicsServer3D<Environment>::emplaceStaticBody() {
-        return mStaticBodyHive.insert();
+    constexpr Accessor<StaticBody3D> PhysicsServer3D<Environment>::emplaceStaticBody() {
+        return Accessor{ mStaticBodyHive.insert() };
     }
 
     template <PhysicsEnvironment3D Environment>
-    constexpr HiveIterator<KinematicBody3D> PhysicsServer3D<Environment>::emplaceKinematicBody() {
-        return mKinematicBodyHive.insert();
+    constexpr Accessor<KinematicBody3D> PhysicsServer3D<Environment>::emplaceKinematicBody() {
+        return Accessor{ mKinematicBodyHive.insert() };
     }
 
     template <PhysicsEnvironment3D Environment>
-    constexpr HiveIterator<Area3D> PhysicsServer3D<Environment>::emplaceArea() {
-        return mAreaHive.insert();
+    constexpr Accessor<Area3D> PhysicsServer3D<Environment>::emplaceArea() {
+        return Accessor{ mAreaHive.insert() };
     }
 
     template <PhysicsEnvironment3D Environment>
-    constexpr void PhysicsServer3D<Environment>::eraseStaticBody(HiveIterator<StaticBody3D> iterator) noexcept {
-        mStaticBodyHive.erase(iterator);
+    constexpr void PhysicsServer3D<Environment>::eraseStaticBody(Accessor<StaticBody3D> iterator) noexcept {
+        mStaticBodyHive.erase(iterator.mIterator);
     }
 
     template <PhysicsEnvironment3D Environment>
-    constexpr void PhysicsServer3D<Environment>::eraseKinematicBody(HiveIterator<KinematicBody3D> iterator) noexcept {
-        mKinematicBodyHive.erase(iterator);
+    constexpr void PhysicsServer3D<Environment>::eraseKinematicBody(Accessor<KinematicBody3D> iterator) noexcept {
+        mKinematicBodyHive.erase(iterator.mIterator);
     }
 
     template <PhysicsEnvironment3D Environment>
-    constexpr void PhysicsServer3D<Environment>::eraseArea(HiveIterator<Area3D> iterator) noexcept {
-        mAreaHive.erase(iterator);
+    constexpr void PhysicsServer3D<Environment>::eraseArea(Accessor<Area3D> iterator) noexcept {
+        mAreaHive.erase(iterator.mIterator);
     }
 
     template <PhysicsEnvironment3D Environment>

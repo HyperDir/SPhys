@@ -12,6 +12,7 @@
 #include "Intersections2D.hpp"
 
 #include "../Containers/Hive.hpp"
+#include "../Utils/Accessor.hpp"
 
 namespace SPhys {
     template <PhysicsEnvironment2D Environment = PhysicsEnvironment2D{}>
@@ -25,13 +26,13 @@ namespace SPhys {
         std::unordered_map<Vector2i, std::vector<Area2D*>> mAreaSpatialHash {};
         std::unordered_map<Vector2i, std::vector<PhysicsBody2D*>> mBodySpatialHash {};
     public:
-        constexpr HiveIterator<StaticBody2D> emplaceStaticBody();
-        constexpr HiveIterator<KinematicBody2D> emplaceKinematicBody();
-        constexpr HiveIterator<Area2D> emplaceArea();
+        constexpr Accessor<StaticBody2D> emplaceStaticBody();
+        constexpr Accessor<KinematicBody2D> emplaceKinematicBody();
+        constexpr Accessor<Area2D> emplaceArea();
 
-        constexpr void eraseStaticBody(HiveIterator<StaticBody2D> iterator) noexcept;
-        constexpr void eraseKinematicBody(HiveIterator<KinematicBody2D> iterator) noexcept;
-        constexpr void eraseArea(HiveIterator<Area2D> iterator) noexcept;
+        constexpr void eraseStaticBody(Accessor<StaticBody2D> iterator) noexcept;
+        constexpr void eraseKinematicBody(Accessor<KinematicBody2D> iterator) noexcept;
+        constexpr void eraseArea(Accessor<Area2D> iterator) noexcept;
 
         constexpr void updateAreas() noexcept;
         constexpr void step(Seconds<float> delta) noexcept;
@@ -43,33 +44,33 @@ namespace SPhys {
 /* Implementation */
 namespace SPhys {
     template <PhysicsEnvironment2D Environment>
-    constexpr HiveIterator<StaticBody2D> PhysicsServer2D<Environment>::emplaceStaticBody() {
-        return mStaticBodyHive.insert();
+    constexpr Accessor<StaticBody2D> PhysicsServer2D<Environment>::emplaceStaticBody() {
+        return Accessor{ mStaticBodyHive.insert() };
     }
 
     template <PhysicsEnvironment2D Environment>
-    constexpr HiveIterator<KinematicBody2D> PhysicsServer2D<Environment>::emplaceKinematicBody() {
-        return mKinematicBodyHive.insert();
+    constexpr Accessor<KinematicBody2D> PhysicsServer2D<Environment>::emplaceKinematicBody() {
+        return Accessor{ mKinematicBodyHive.insert() };
     }
 
     template <PhysicsEnvironment2D Environment>
-    constexpr HiveIterator<Area2D> PhysicsServer2D<Environment>::emplaceArea() {
-        return mAreaHive.insert();
+    constexpr Accessor<Area2D> PhysicsServer2D<Environment>::emplaceArea() {
+        return Accessor{ mAreaHive.insert() };
     }
 
     template <PhysicsEnvironment2D Environment>
-    constexpr void PhysicsServer2D<Environment>::eraseStaticBody(HiveIterator<StaticBody2D> iterator) noexcept {
-        mStaticBodyHive.erase(iterator);
+    constexpr void PhysicsServer2D<Environment>::eraseStaticBody(Accessor<StaticBody2D> iterator) noexcept {
+        mStaticBodyHive.erase(iterator.mIterator);
     }
 
     template <PhysicsEnvironment2D Environment>
-    constexpr void PhysicsServer2D<Environment>::eraseKinematicBody(HiveIterator<KinematicBody2D> iterator) noexcept {
-        mKinematicBodyHive.erase(iterator);
+    constexpr void PhysicsServer2D<Environment>::eraseKinematicBody(Accessor<KinematicBody2D> iterator) noexcept {
+        mKinematicBodyHive.erase(iterator.mIterator);
     }
 
     template <PhysicsEnvironment2D Environment>
-    constexpr void PhysicsServer2D<Environment>::eraseArea(HiveIterator<Area2D> iterator) noexcept {
-        mAreaHive.erase(iterator);
+    constexpr void PhysicsServer2D<Environment>::eraseArea(Accessor<Area2D> iterator) noexcept {
+        mAreaHive.erase(iterator.mIterator);
     }
 
     template <PhysicsEnvironment2D Environment>
