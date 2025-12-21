@@ -12,6 +12,13 @@ namespace SPhys {
         return from + (to - from) * progress;
     }
 
+    template <Arithmetic T>
+    [[nodiscard]] constexpr T moveTowards(const T from, const T to, const float by) noexcept {
+        if (from < to)
+            return std::clamp(from + by, from, to);
+        return std::clamp(from - by, to, from);
+    }
+
     [[nodiscard]] constexpr auto efficientDistanceApproximation(std::floating_point auto from, std::floating_point auto to) noexcept {
         return std::abs(from - to);
     }
