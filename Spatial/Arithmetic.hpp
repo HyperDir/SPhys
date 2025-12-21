@@ -2,6 +2,7 @@
 
 #include <type_traits>
 #include <cmath>
+#include <algorithm>
 
 namespace SPhys {
     template <typename T>

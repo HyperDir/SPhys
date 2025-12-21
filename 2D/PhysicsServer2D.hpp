@@ -36,6 +36,10 @@ namespace SPhys {
 
         constexpr void updateAreas() noexcept;
         constexpr void step(Seconds<float> delta) noexcept;
+
+        constexpr const Hive<Area2D>& getAreas() const noexcept;
+        constexpr const Hive<KinematicBody2D>& getKinematicBodies() const noexcept;
+        constexpr const Hive<StaticBody2D>& getStaticBodies() const noexcept;
     };
 }
 
@@ -77,8 +81,8 @@ namespace SPhys {
     constexpr void PhysicsServer2D<Environment>::updateAreas() noexcept {
         mAreaSpatialHash.clear();
 
-        const auto forOverlappingCells = [&](const Area2D* area, auto&& func) {
-            const auto& [min, max] = area->getBoundingBox();
+        const auto forOverlappingCells = [&](const Area2D& area, auto&& func) {
+            const auto& [min, max] = area.getBoundingBox();
 
             const Vector2i lower  { (min / Environment.chunkSize).floor() };
             const Vector2i higher { (max / Environment.chunkSize).floor() };
@@ -307,5 +311,20 @@ namespace SPhys {
                     body.mOnGround = true;
             }
         }
+    }
+
+    template <PhysicsEnvironment2D Environment>
+    constexpr const Hive<Area2D>& PhysicsServer2D<Environment>::getAreas() const noexcept {
+        return mAreaHive;
+    }
+
+    template <PhysicsEnvironment2D Environment>
+    constexpr const Hive<KinematicBody2D>& PhysicsServer2D<Environment>::getKinematicBodies() const noexcept {
+        return mKinematicBodyHive;
+    }
+
+    template <PhysicsEnvironment2D Environment>
+    constexpr const Hive<StaticBody2D>& PhysicsServer2D<Environment>::getStaticBodies() const noexcept {
+        return mStaticBodyHive;
     }
 }
