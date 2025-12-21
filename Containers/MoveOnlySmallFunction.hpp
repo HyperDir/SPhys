@@ -35,8 +35,8 @@ namespace SPhys {
         {}
 
         template <typename T>
-        [[nodiscard]] constexpr MoveOnlySmallFunction& operator=(T&& functor) {
-            mControlBlock = std::make_unique<T>(std::move(functor));
+        constexpr MoveOnlySmallFunction& operator=(T&& functor) {
+            mControlBlock = std::make_unique<ControlBlock<T>>(std::move(functor));
             return *this;
         }
 
