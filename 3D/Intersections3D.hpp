@@ -127,19 +127,19 @@ namespace SPhys {
         if (closestPoint.distanceSquaredTo(lhs.origin) < 1e-6f) {
             return separatingAxisTest(
                 rhs.getSeparationAxes(),
-                {},
-                {},
-                {},
+                std::span<const Vector3>{},
+                std::span<const Vector3>{},
+                std::span<const Vector3>{},
                 lhs,
                 rhs
             );
         }
 
         return separatingAxisTest(
-            {(lhs.origin - closestPoint).normalise()},
+            std::span<const Vector3>{{(lhs.origin - closestPoint).normalise()}},
             rhs.getSeparationAxes(),
-            {},
-            {},
+            std::span<const Vector3>{},
+            std::span<const Vector3>{},
             lhs,
             rhs
         );
@@ -151,9 +151,9 @@ namespace SPhys {
         if (closestPoint.distanceSquaredTo(rhs.origin) < 1e-6f) {
             return separatingAxisTest(
                 lhs.getSeparationAxes(),
-                {},
-                {},
-                {},
+                std::span<const Vector3>{},
+                std::span<const Vector3>{},
+                std::span<const Vector3>{},
                 lhs,
                 rhs
             );
@@ -161,16 +161,16 @@ namespace SPhys {
 
         return separatingAxisTest(
             lhs.getSeparationAxes(),
-            {(rhs.origin - closestPoint).normalise()},
-            {},
-            {},
+            std::span<const Vector3>{{(rhs.origin - closestPoint).normalise()}},
+            std::span<const Vector3>{},
+            std::span<const Vector3>{},
             lhs,
             rhs
         );
     }
 
     constexpr std::optional<MTV3D> separatingAxisTest(const AABB& lhs, const AABB& rhs) noexcept {
-        return separatingAxisTest(lhs.getSeparationAxes(), {}, {}, {}, lhs, rhs);
+        return separatingAxisTest(lhs.getSeparationAxes(), std::span<const Vector3>{}, std::span<const Vector3>{}, std::span<const Vector3>{}, lhs, rhs);
     }
 
 

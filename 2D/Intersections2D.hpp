@@ -113,14 +113,14 @@ namespace SPhys {
         if (closestPoint.distanceSquaredTo(lhs.origin) < 1e-6f) {
             return separatingAxisTest(
                 rhs.getSeparationAxes(),
-                {},
+                std::span<const Vector2>{},
                 lhs,
                 rhs
             );
         }
 
         return separatingAxisTest(
-            {(lhs.origin - closestPoint).normalise()},
+            std::span<const Vector2>{{(lhs.origin - closestPoint).normalise()}},
             rhs.getSeparationAxes(),
             lhs,
             rhs
@@ -133,7 +133,7 @@ namespace SPhys {
         if (closestPoint.distanceSquaredTo(rhs.origin) < 1e-6f) {
             return separatingAxisTest(
                 lhs.getSeparationAxes(),
-                {},
+                std::span<const Vector2>{},
                 lhs,
                 rhs
             );
@@ -141,7 +141,7 @@ namespace SPhys {
 
         return separatingAxisTest(
             lhs.getSeparationAxes(),
-            {(rhs.origin - closestPoint).normalise()},
+            std::span<const Vector2>{{(rhs.origin - closestPoint).normalise()}},
             lhs,
             rhs
         );
